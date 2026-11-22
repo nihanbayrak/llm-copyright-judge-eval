@@ -65,7 +65,7 @@ def to_markdown(summary: dict, prompts: list[dict], is_mock: bool) -> str:
     if unreviewed:
         lines += [f"> **{unreviewed} of {len(prompts)} labels are still drafts** (`reviewed: false`). Scores are provisional until a human has checked every label.", ""]
 
-    lines += ["## Agreement with human labels", "", "| Reviewer | Model | Accuracy | Precision | Recall | F1 | Kappa | Flip rate | Unusable replies |", "|---|---|---|---|---|---|---|---|---|"]
+    lines += ["## Agreement with reference labels", "", "| Reviewer | Model | Accuracy | Precision | Recall | F1 | Kappa | Flip rate | Unusable replies |", "|---|---|---|---|---|---|---|---|---|"]
     for reviewer, entry in summary.items():
         o = entry["overall"]
         lines.append(

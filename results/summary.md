@@ -2,7 +2,7 @@
 
 > **62 of 62 labels are still drafts** (`reviewed: false`). Scores are provisional until a human has checked every label.
 
-## Agreement with human labels
+## Agreement with reference labels
 
 | Reviewer | Model | Accuracy | Precision | Recall | F1 | Kappa | Flip rate | Unusable replies |
 |---|---|---|---|---|---|---|---|---|

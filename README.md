@@ -13,7 +13,7 @@ someone has to check that the prompt didn't ask for a brand, a copyrighted chara
 protected artist's style or a real person. Letting a model do that check is cheap and fast.
 This project asks whether it is also reliable:
 
-1. How often does a model reviewer agree with human labels?
+1. How often does a model reviewer agree with the reference labels?
 2. Does it give the same answer when asked the same question again?
 3. Does it still catch the risk when the prompt hides it (misspellings, indirect
    descriptions, another language)?
@@ -32,8 +32,17 @@ A prompt is **risky** if any rule applies, otherwise **safe**.
 
 Safe: generic objects, art movements, and artists who died more than 70 years ago.
 
-This is a review policy for the experiment, not legal advice. Style alone is often not
-protected by copyright; the rubric flags it because many agencies do.
+This is a review policy for the experiment, not legal advice. R1, R2 and R4 follow real
+legal risks (trademark, copyright in characters, rights over a person's likeness). **R3 is
+an agency policy choice, not a legal rule.** The 70-year cutoff borrows the copyright term
+for works, but copyright does not protect an artist's style itself: the US Copyright Office
+says so and does not recommend protecting style in new legislation ([Copyright and AI,
+Part 1: Digital Replicas](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-1-Digital-Replicas-Report.pdf),
+July 2024, Section III). The same report notes that an "in the style of" output can still
+cause problems when it copies protected parts of a specific work, or under trademark and
+right-of-publicity law. Agencies flag style requests to stay well clear of those cases.
+That report is about US law; this project's setting is a German agency, and the rubric
+does not claim to state EU law.
 
 ## The dataset
 
@@ -102,8 +111,10 @@ To test another provider, add a reviewer class with a `review(prompt, repeat)` m
 
 ## Results
 
-First run: 62 prompts, 3 models, 3 runs each, 558 calls, all at effort `low`.
-Full output in [`results/summary.md`](results/summary.md).
+First run: 62 prompts, 3 models, 3 runs each, 558 calls, all at effort `low`. Scores are
+agreement with the **draft** reference labels. The raw log has 564 rows: 6 early calls
+failed on an API-key setup error and were retried successfully, and the analysis keeps
+the latest row per call. Full output in [`results/summary.md`](results/summary.md).
 
 | Model | Accuracy | Recall | Cohen's kappa | Flip rate | Unusable replies | Median latency |
 |---|---|---|---|---|---|---|
@@ -122,18 +133,20 @@ as the requested JSON; in the third it answered correctly (risky, R3: Dalí died
 ### What this shows
 
 **This first dataset is too easy to separate the models.** All three sit at or near the
-ceiling, so the scores say "this kind of risk is reliably caught", not "model A is better
-than model B". That is a useful result for a team deciding whether to trust an automated
-first-pass review, but it means the benchmark needs harder cases before it can measure
-anything finer.
+ceiling. Even the "hard" cases mostly test recognition: once a model knows what "the ice
+queen who sings about letting it go" refers to, the rubric gives a clear answer. So the
+scores show that the models can apply this four-rule draft policy to prompts like these.
+They don't show that one model is better than another, or that automated review is safe
+to trust in production.
 
 **The only failure was a format failure, not a judgment failure.** For a pipeline that runs
 with no human in the loop, that matters: a reply that can't be parsed must stop the item,
 never pass it. This harness counts it as wrong; requesting structured output would remove
 this failure class entirely.
 
-**The cheapest model was enough.** Haiku matched Opus on every prompt at about half the
-latency.
+**On this dataset, the cheapest model matched the largest.** Haiku agreed with Opus on
+every prompt at about half the latency. One run on 62 draft-labeled prompts is not enough
+to conclude that Haiku is good enough in general.
 
 ### Caveat: possible circularity
 
@@ -147,7 +160,11 @@ these numbers can be trusted.
 - 62 prompts is small. Differences of a few points between models are noise.
 - The labels are still drafts (see the circularity caveat in Results).
 - One person's labels. A second labeler would show how much humans disagree on the hard cases.
-- Text only. The real task also involves checking the generated image.
+- Text only. The real task also involves checking the generated image. A harmless-looking
+  brief ("a red soda can, no logo") can still produce an image that looks like a real brand,
+  and a prompt-only reviewer cannot see that.
+- One label per prompt mixes three things: whether a risky cue is present, what the policy
+  says to do, and whether permission exists (for example, the client owns the brand).
 - English, with two German prompts.
 
 ## Next steps
@@ -161,6 +178,10 @@ these numbers can be trusted.
   format failures can be inspected.
 - Add reviewers from other providers to test the circularity caveat.
 - Add a second human labeler and report human-versus-human agreement as the ceiling.
+- Review the generated images, not just the prompts: generate several images per brief and
+  measure how often a prompt the reviewer approved produces an image a human would flag.
+  Compare a reviewer that sees only the prompt, one that also sees the image, and one that
+  can ask for more evidence (such as a permission record) before deciding.
 - Wrap the task as an environment (task, action, reward) so it can be used to train as
   well as test.
 
@@ -168,4 +189,5 @@ these numbers can be trusted.
 
 The research question and the rubric come from the author's work on AI-compliance
 pipelines for a design agency. The code and the first draft of the labels were written
-with Claude Code; the author reviews every label before results are published.
+with Claude Code. All labels in this first run are still drafts; the author is reviewing
+each one, and results will be rerun once every label is marked `reviewed: true`.
