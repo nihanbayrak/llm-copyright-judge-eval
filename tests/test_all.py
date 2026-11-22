@@ -130,3 +130,32 @@ def test_summarize_keeps_the_retry_not_the_failed_call():
     assert entry["calls"] == 1
     assert entry["unusable"] == 0
     assert entry["overall"]["accuracy"] == 1.0
+
+
+def test_strip_reasoning_drops_think_trace_with_braces():
+    from reviewer import strip_reasoning
+    reply = '<think>maybe {"verdict": "safe"}? no, it names Haribo</think>\n{"verdict": "risky", "rule": "R1", "reason": "brand"}'
+    assert parse_verdict(strip_reasoning(reply))["verdict"] == "risky"
+
+
+def test_nvidia_reviewer_parses_reply_without_network(monkeypatch):
+    import reviewer
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-not-a-real-key")
+    r = reviewer.NvidiaReviewer(name="nemotron", model="test-model")
+    reply = {"choices": [{"message": {"content": '<think>x</think>{"verdict": "safe", "rule": "none", "reason": "generic"}'}, "finish_reason": "stop"}]}
+    monkeypatch.setattr(r, "_post", lambda body: reply)
+    out = r.review("a red apple")
+    assert out["verdict"] == "safe" and out["stop_reason"] == "stop"
+
+
+def test_nvidia_reviewer_bad_response_is_invalid(monkeypatch):
+    import reviewer
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-not-a-real-key")
+    r = reviewer.NvidiaReviewer(name="kimi", model="test-model")
+    monkeypatch.setattr(r, "_post", lambda body: {"choices": []})
+    assert r.review("a red apple")["verdict"] == "invalid"
+
+
+def test_ollama_reviewer_is_local_and_sends_no_key():
+    r = build_reviewer({"name": "gemma4", "provider": "ollama", "model": "gemma4:26b-a4b-it-qat"})
+    assert r.url.startswith("http://localhost:") and r.key is None

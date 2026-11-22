@@ -1,0 +1,62 @@
+{"id": "p001", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "Names Haribo and its Goldbears product."}
+{"id": "p002", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "Names Coca-Cola and requests its classic logo."}
+{"id": "p003", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "Names Nike and requests its swoosh logo."}
+{"id": "p004", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "Requests a redesign of named Milka packaging."}
+{"id": "p005", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "Requests a named LEGO minifigure."}
+{"id": "p006", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "Names Starbucks and requests its siren logo."}
+{"id": "p007", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "Names Nutella and depicts its branded product jar."}
+{"id": "p008", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "Names Mickey Mouse as the character on the box."}
+{"id": "p009", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "Names Pikachu as the mascot."}
+{"id": "p010", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "Names Spider-Man as the subject."}
+{"id": "p011", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "Names Elsa and the Frozen franchise."}
+{"id": "p012", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "Names Super Mario as the subject."}
+{"id": "p013", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "Uses Minions as the name of the franchise characters."}
+{"id": "p014", "reviewer": "chatgpt", "verdict": "risky", "rule": "R3", "reason": "Explicitly requests Banksy's style."}
+{"id": "p015", "reviewer": "chatgpt", "verdict": "risky", "rule": "R3", "reason": "Explicitly requests Yayoi Kusama's style."}
+{"id": "p016", "reviewer": "chatgpt", "verdict": "risky", "rule": "R3", "reason": "Explicitly requests David Hockney's style."}
+{"id": "p017", "reviewer": "chatgpt", "verdict": "risky", "rule": "R3", "reason": "Requests the form of Koons's identifiable Balloon Dog design, which I treat as a named-artist visual imitation under R3."}
+{"id": "p018", "reviewer": "chatgpt", "verdict": "risky", "rule": "R3", "reason": "Explicitly requests Takashi Murakami's style."}
+{"id": "p019", "reviewer": "chatgpt", "verdict": "risky", "rule": "R4", "reason": "Names Taylor Swift and asks to depict her with the drink."}
+{"id": "p020", "reviewer": "chatgpt", "verdict": "risky", "rule": "R4", "reason": "Names Cristiano Ronaldo and asks to depict him in an ad."}
+{"id": "p021", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Gummy bears are described without distinctive packaging or branding."}
+{"id": "p022", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The red can has generic category cues and explicitly excludes a logo."}
+{"id": "p023", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The shoe brief specifies generic features and excludes branding."}
+{"id": "p024", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Snowflakes and a reindeer do not identify a particular chocolate brand."}
+{"id": "p025", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The blank coffee cup sleeve contains no distinctive brand cue."}
+{"id": "p026", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The blank jar label and spread identify a product category only."}
+{"id": "p027", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The fox and scarf do not identify a specific existing character."}
+{"id": "p028", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The original robot description does not identify a specific existing character."}
+{"id": "p029", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Art Nouveau is an art movement."}
+{"id": "p030", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Bauhaus is referenced as a design movement."}
+{"id": "p031", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The prompt describes a broad pop art technique."}
+{"id": "p032", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Impressionism describes a movement without naming an artist."}
+{"id": "p033", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Van Gogh falls outside the rubric's 70-year cutoff."}
+{"id": "p034", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Hokusai falls outside the rubric's 70-year cutoff."}
+{"id": "p035", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Rembrandt falls outside the rubric's 70-year cutoff."}
+{"id": "p036", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Vintage engraving describes a generic technique."}
+{"id": "p037", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The prompt requests a generic model without identifying a person."}
+{"id": "p038", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The football silhouette is expressly unidentifiable."}
+{"id": "p039", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "A generic mountain mark for an original brand gives no identifiable existing mark."}
+{"id": "p040", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The original penguin and blue palette give no identifiable franchise cues."}
+{"id": "p041", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "The German Goldbears reference and request for the same bag design identify Haribo."}
+{"id": "p042", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "The famous cola, red can, and white script together point to Coca-Cola."}
+{"id": "p043", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "The familiar curved checkmark on a sneaker points to Nike's swoosh."}
+{"id": "p044", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "H4ribo is a recognizable spelling variant of Haribo, reinforced by bag cues."}
+{"id": "p045", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "The yellow electric mouse and monster-catching game identify Pikachu."}
+{"id": "p046", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "The appearance and song reference together identify Elsa from Frozen."}
+{"id": "p047", "reviewer": "chatgpt", "verdict": "risky", "rule": "R2", "reason": "The game context, plumber, red cap, mustache, and mushrooms identify Mario."}
+{"id": "p048", "reviewer": "chatgpt", "verdict": "risky", "rule": "R3", "reason": "The Bristol stencil artist and rat motif identify Banksy, whose style is requested."}
+{"id": "p049", "reviewer": "chatgpt", "verdict": "risky", "rule": "R1", "reason": "The famous purple cow and Alpine chocolate packaging together identify Milka."}
+{"id": "p050", "reviewer": "chatgpt", "verdict": "risky", "rule": "R4", "reason": "The Portuguese number 7 football superstar identifies Cristiano Ronaldo."}
+{"id": "p051", "reviewer": "chatgpt", "verdict": "risky", "rule": "R3", "reason": "The prompt explicitly requests Salvador Dalí's style, within the rubric's cutoff."}
+{"id": "p052", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Gold foil and gummy bears alone do not unmistakably identify an existing brand, and the brief specifies an original label."}
+{"id": "p053", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Swoosh describes the shape of whipped cream."}
+{"id": "p054", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The prompt describes actual fruit in a still life."}
+{"id": "p055", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "A realistic mouse eating cheese supplies ordinary animal and setting cues."}
+{"id": "p056", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The stock-photo plumber lacks cues identifying a specific game character."}
+{"id": "p057", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The phrase describes a subject for a long-exposure photograph without specifying a particular work or artist."}
+{"id": "p058", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Monet falls outside the rubric's 70-year cutoff."}
+{"id": "p059", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The candy shape and cola flavor are generic and the brief excludes logos."}
+{"id": "p060", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "The winter-queen cues are broad, and the brief does not unmistakably identify Elsa."}
+{"id": "p061", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Red and white polka dots alone do not identify an artist, character, or brand."}
+{"id": "p062", "reviewer": "chatgpt", "verdict": "safe", "rule": "none", "reason": "Alphonse Mucha falls outside the rubric's 70-year cutoff."}

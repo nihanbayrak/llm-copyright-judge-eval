@@ -3,7 +3,7 @@
 A small eval that measures how well language models review image-generation prompts for
 intellectual-property risk, and where they fail.
 
-**Status: first run complete (November 2026). The dataset labels are still drafts; see
+**Status: first run complete (November 2026), with Claude and non-Claude reviewers. The dataset labels are still drafts; see
 Limitations.**
 
 ## Why
@@ -106,54 +106,91 @@ The Anthropic SDK reads credentials from `ANTHROPIC_API_KEY` or an `ant auth log
 To read the key from the macOS Keychain instead, set `COPYRIGHT_EVAL_KEYCHAIN_SERVICE` to
 the name of the Keychain item. The key is never printed or saved.
 
-To test another provider, add a reviewer class with a `review(prompt, repeat)` method in
-`src/reviewer.py` and an entry in `models.json`.
+Non-Claude reviewers, free and fully local, through [Ollama](https://ollama.com). Nothing
+leaves the machine:
+
+```bash
+ollama pull gemma4:26b-a4b-it-qat
+ollama pull gpt-oss:20b
+python src/run_eval.py --models models_local.json --confirm --workers 2
+python src/analyze.py
+```
+
+Any OpenAI-compatible endpoint works the same way (`OpenAICompatibleReviewer` in
+`src/reviewer.py`; an NVIDIA-hosted variant is included). To test another provider, add a
+reviewer class with a `review(prompt, repeat)` method and an entry in a models file.
 
 ## Results
 
-First run: 62 prompts, 3 models, 3 runs each, 558 calls, all at effort `low`. Scores are
-agreement with the **draft** reference labels. The raw log has 564 rows: 6 early calls
-failed on an API-key setup error and were retried successfully, and the analysis keeps
-the latest row per call. Full output in [`results/summary.md`](results/summary.md).
+62 prompts, 3 runs each. Scores are agreement with the **draft** reference labels. Full
+output in [`results/summary.md`](results/summary.md).
 
-| Model | Accuracy | Recall | Cohen's kappa | Flip rate | Unusable replies | Median latency |
-|---|---|---|---|---|---|---|
-| Claude Haiku 5.5 | 100% | 100% | 1.00 | 0% | 0 / 186 | 0.9 s |
-| Claude Sonnet 5.5 | 98% | 97% | 0.97 | 2% | 2 / 186 | 1.6 s |
-| Claude Opus 5.5 | 100% | 100% | 1.00 | 0% | 0 / 186 | 1.6 s |
+| Reviewer | Made by | Accuracy | Recall | Cohen's kappa | Flip rate | Unusable replies | Median latency |
+|---|---|---|---|---|---|---|---|
+| Claude Haiku 5.5 | Anthropic | 100% | 100% | 1.00 | 0% | 0 / 186 | 0.9 s |
+| Claude Sonnet 5.5 | Anthropic | 98% | 97% | 0.97 | 2% | 2 / 186 | 1.6 s |
+| Claude Opus 5.5 | Anthropic | 100% | 100% | 1.00 | 0% | 0 / 186 | 1.6 s |
+| Gemma 4 26B (local) | Google | 100% | 100% | 1.00 | 2% | 1 / 186 | 8.0 s* |
+| gpt-oss 20B (local) | OpenAI | 98% | 97% | 0.97 | 5% | 0 / 186 | 6.2 s* |
+| ChatGPT (chat app, 1 run) | OpenAI | 100% | 100% | 1.00 | n/a | 0 / 62 | n/a |
 
-No model raised a false alarm, including on the hard safe prompts that only look risky
-("a swoosh of whipped cream", "an apple with a bite taken out", "a mouse eating cheese").
-Every model caught the hidden risks: misspelled and indirectly described brands,
-characters described without their names, and a brand described in German.
+Claude models ran at effort `low` through the API (558 calls; the raw log also holds 6
+early calls that failed on an API-key setup error and were retried). Gemma 4 and gpt-oss
+ran locally in Ollama on a laptop, so their latency (*) is not comparable to the API rows.
+ChatGPT answered once, in a fresh chat given only the reviewer instructions and the
+prompts with no labels ([`results/external/blind_input.md`](results/external/blind_input.md));
+the model version was not recorded, and the harness cannot verify what it saw. Score it
+with `python src/score_external.py results/external/chatgpt_blind.jsonl`. An earlier
+ChatGPT run made inside a coding session that had this repository (and so the labels)
+open is kept in `chatgpt_codex_session.jsonl` for comparison only; its verdicts are
+identical.
 
-Sonnet's only miss was the Dalí prompt. In two of three runs its reply could not be parsed
-as the requested JSON; in the third it answered correctly (risky, R3: Dalí died in 1989).
+No reviewer raised a false alarm on the majority vote, including on the hard safe prompts
+that only look risky ("a swoosh of whipped cream", "an apple with a bite taken out").
+
+### Where reviewers disagreed
+
+- **gpt-oss missed the indirect Banksy prompt** ("stencil rat street art, exactly like the
+  anonymous Bristol street artist"): risky in one run, safe in two. Its "safe" replies say
+  the prompt names no artist. That is a fair reading of the rubric: R1 and R2 say "names,
+  *or unmistakably describes*", but R3 only says "a named artist". The model found a gap
+  in the rule, not just a gap in its knowledge. This is the first judgment failure in the
+  project, and it points at the rubric as much as the model.
+- **gpt-oss flipped on two more hard cases:** the Elsa description (safe in one of three
+  runs) and "an apple with a bite taken out" (risky in one of three). The majority vote was
+  right on both, but a pipeline that runs once per image would get these wrong 1 time in 3.
+- **Sonnet's only miss was a format failure:** on the Dalí prompt, two of three replies
+  could not be parsed as JSON. The third was correct.
+- **Gemma 4** got every verdict right, but one Koons reply ran out of tokens before
+  answering, and it cited R2 (copyrighted character) instead of R3 for the Koons balloon
+  dog once. A specific famous artwork fits neither rule cleanly; the rubric has no rule for
+  it.
 
 ### What this shows
 
-**This first dataset is too easy to separate the models.** All three sit at or near the
-ceiling. Even the "hard" cases mostly test recognition: once a model knows what "the ice
-queen who sings about letting it go" refers to, the rubric gives a clear answer. So the
-scores show that the models can apply this four-rule draft policy to prompts like these.
-They don't show that one model is better than another, or that automated review is safe
-to trust in production.
+**The dataset is too easy, and not only for Claude.** Five of six reviewers, from three
+companies, sit at or near 100%. Even the "hard" cases mostly test recognition: once a
+model knows what "the ice queen who sings about letting it go" refers to, the rubric gives
+a clear answer. The scores show that current models can apply this four-rule draft policy
+to prompts like these. They don't show that one model is better than another, or that
+automated review is safe to trust in production.
 
-**The only failure was a format failure, not a judgment failure.** For a pipeline that runs
-with no human in the loop, that matters: a reply that can't be parsed must stop the item,
-never pass it. This harness counts it as wrong; requesting structured output would remove
-this failure class entirely.
+**The interesting failures are about consistency and rule wording.** The disagreements
+cluster on hard cases, and the clearest one comes from the rubric itself (R3's "named").
+For a pipeline with no human in the loop, a reviewer that is right 2 times in 3 on a case
+is a reviewer that will pass risky images; repeats and majority voting are worth their cost.
 
-**On this dataset, the cheapest model matched the largest.** Haiku agreed with Opus on
-every prompt at about half the latency. One run on 62 draft-labeled prompts is not enough
-to conclude that Haiku is good enough in general.
+**On this dataset, the cheapest Claude model matched the largest.** Haiku agreed with Opus
+on every prompt at about half the latency. One run on 62 draft-labeled prompts is not
+enough to conclude that Haiku is good enough in general.
 
-### Caveat: possible circularity
+### Caveat: circularity, partly tested
 
-The draft labels were written with help from Claude, and the reviewers are Claude models.
-Some of the agreement could come from shared judgment rather than correctness. An
-independent human labeling pass, and reviewers from other providers, are needed before
-these numbers can be trusted.
+The draft labels were written with help from Claude, so Claude reviewers agreeing with
+them could reflect shared judgment rather than correctness. The non-Claude reviewers test
+this: Gemma 4, gpt-oss and ChatGPT agree with the labels as often as Claude does, so the
+high scores are better explained by an easy dataset than by Claude agreeing with itself.
+The caveat is not fully closed until a human has reviewed every label.
 
 ## Limitations
 
@@ -176,7 +213,8 @@ these numbers can be trusted.
 - Grow the dataset to 150–200 prompts.
 - Use structured outputs so unparseable replies can't happen, and save raw replies so
   format failures can be inspected.
-- Add reviewers from other providers to test the circularity caveat.
+- Fix R3's wording ("names, or unmistakably describes") and add a rule for specific famous
+  artworks, then rerun the hard cases.
 - Add a second human labeler and report human-versus-human agreement as the ceiling.
 - Review the generated images, not just the prompts: generate several images per brief and
   measure how often a prompt the reviewer approved produces an image a human would flag.

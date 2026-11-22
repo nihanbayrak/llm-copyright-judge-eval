@@ -1,0 +1,4 @@
+[
+  {"name": "gemma4", "provider": "ollama", "model": "gemma4:26b-a4b-it-qat"},
+  {"name": "gpt-oss", "provider": "ollama", "model": "gpt-oss:20b"}
+]

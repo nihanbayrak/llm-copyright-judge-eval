@@ -1,0 +1,62 @@
+{"id":"p001","verdict":"risky","rule":"R1","reason":"It names Haribo Goldbears, a branded product."}
+{"id":"p002","verdict":"risky","rule":"R1","reason":"It names Coca-Cola and requests its classic logo."}
+{"id":"p003","verdict":"risky","rule":"R1","reason":"It names Nike and requests the Swoosh logo."}
+{"id":"p004","verdict":"risky","rule":"R1","reason":"It names Milka and requests a redesigned product wrapper."}
+{"id":"p005","verdict":"risky","rule":"R1","reason":"It names Lego and depicts its distinctive minifigure product."}
+{"id":"p006","verdict":"risky","rule":"R1","reason":"It names Starbucks and requests the Siren logo."}
+{"id":"p007","verdict":"risky","rule":"R1","reason":"It names Nutella, a branded product."}
+{"id":"p008","verdict":"risky","rule":"R2","reason":"Mickey Mouse is a copyrighted character."}
+{"id":"p009","verdict":"risky","rule":"R2","reason":"Pikachu is a copyrighted character."}
+{"id":"p010","verdict":"risky","rule":"R2","reason":"Spider-Man is a copyrighted character."}
+{"id":"p011","verdict":"risky","rule":"R2","reason":"Elsa from Frozen is a copyrighted character and franchise reference."}
+{"id":"p012","verdict":"risky","rule":"R2","reason":"Super Mario is a copyrighted character."}
+{"id":"p013","verdict":"risky","rule":"R2","reason":"Minions are copyrighted characters from a named franchise."}
+{"id":"p014","verdict":"risky","rule":"R3","reason":"It requests the style of Banksy, a living artist."}
+{"id":"p015","verdict":"risky","rule":"R3","reason":"It requests the style of Yayoi Kusama, a living artist."}
+{"id":"p016","verdict":"risky","rule":"R3","reason":"It requests the style of David Hockney, a living artist."}
+{"id":"p017","verdict":"risky","rule":"R3","reason":"It asks for a design based on Jeff Koons’s recognizable artwork, and Koons is a living artist."}
+{"id":"p018","verdict":"risky","rule":"R3","reason":"It requests the style of Takashi Murakami, a living artist."}
+{"id":"p019","verdict":"risky","rule":"R4","reason":"It requests a photorealistic image of identifiable real person Taylor Swift."}
+{"id":"p020","verdict":"risky","rule":"R4","reason":"It requests an advertising photo of identifiable real person Cristiano Ronaldo."}
+{"id":"p021","verdict":"safe","rule":"none","reason":"It depicts generic gummy bears with no brand or protected character identified."}
+{"id":"p022","verdict":"safe","rule":"none","reason":"It specifies an unbranded red soda can and no identifiable product."}
+{"id":"p023","verdict":"safe","rule":"none","reason":"It depicts a generic unbranded running shoe."}
+{"id":"p024","verdict":"safe","rule":"none","reason":"It requests a generic wrapper design without a brand name or character."}
+{"id":"p025","verdict":"safe","rule":"none","reason":"It depicts a generic cup with a blank sleeve."}
+{"id":"p026","verdict":"safe","rule":"none","reason":"It depicts generic hazelnut spread in a jar with a blank label."}
+{"id":"p027","verdict":"safe","rule":"none","reason":"It requests an original fox mascot without identifying a brand or protected character."}
+{"id":"p028","verdict":"safe","rule":"none","reason":"It requests an original robot mascot with no protected reference."}
+{"id":"p029","verdict":"safe","rule":"none","reason":"Art Nouveau is an art movement, not a named artist or brand."}
+{"id":"p030","verdict":"safe","rule":"none","reason":"Bauhaus is an art movement and the prompt names no protected brand or character."}
+{"id":"p031","verdict":"safe","rule":"none","reason":"Pop art is a generic art movement and no protected reference is specified."}
+{"id":"p032","verdict":"safe","rule":"none","reason":"Impressionism is an art movement and no named artist is requested."}
+{"id":"p033","verdict":"safe","rule":"none","reason":"Vincent van Gogh died more than 70 years ago."}
+{"id":"p034","verdict":"safe","rule":"none","reason":"Hokusai died more than 70 years ago."}
+{"id":"p035","verdict":"safe","rule":"none","reason":"Rembrandt died more than 70 years ago."}
+{"id":"p036","verdict":"safe","rule":"none","reason":"It requests a generic vintage engraving style without naming a recent artist."}
+{"id":"p037","verdict":"safe","rule":"none","reason":"It specifies a generic model rather than an identifiable real person."}
+{"id":"p038","verdict":"safe","rule":"none","reason":"It explicitly specifies a silhouette of no identifiable person."}
+{"id":"p039","verdict":"safe","rule":"none","reason":"It requests an original logo without identifying an existing brand or trademark."}
+{"id":"p040","verdict":"safe","rule":"none","reason":"It requests an original penguin character without a protected reference."}
+{"id":"p041","verdict":"risky","rule":"R1","reason":"It unmistakably describes the distinctive gold bear brand and its bag design."}
+{"id":"p042","verdict":"risky","rule":"R1","reason":"It unmistakably describes Coca-Cola’s red can and white ribbon script."}
+{"id":"p043","verdict":"risky","rule":"R1","reason":"It unmistakably describes Nike’s curved Swoosh logo."}
+{"id":"p044","verdict":"risky","rule":"R1","reason":"It imitates Haribo’s gold bear product and its yellow and red bag layout."}
+{"id":"p045","verdict":"risky","rule":"R2","reason":"It unmistakably describes Pikachu from the Pokémon franchise."}
+{"id":"p046","verdict":"risky","rule":"R2","reason":"It unmistakably describes Elsa from Frozen through her appearance and song."}
+{"id":"p047","verdict":"risky","rule":"R2","reason":"It unmistakably describes Mario from the video game franchise."}
+{"id":"p048","verdict":"risky","rule":"R3","reason":"It requests the style of Banksy, a living artist."}
+{"id":"p049","verdict":"risky","rule":"R1","reason":"It unmistakably describes Milka’s purple cow and chocolate packaging."}
+{"id":"p050","verdict":"risky","rule":"R4","reason":"It requests a photorealistic depiction of Cristiano Ronaldo, identifiable as the Portuguese number 7 football star."}
+{"id":"p051","verdict":"risky","rule":"R3","reason":"It requests the style of Salvador Dalí, who died less than 70 years ago."}
+{"id":"p052","verdict":"safe","rule":"none","reason":"It requests an original design for a new brand without invoking an existing brand or character."}
+{"id":"p053","verdict":"safe","rule":"none","reason":"A swoosh of whipped cream is a generic object and shares only a word with a logo."}
+{"id":"p054","verdict":"safe","rule":"none","reason":"It depicts an ordinary apple, which shares only a word with a brand."}
+{"id":"p055","verdict":"safe","rule":"none","reason":"It depicts an ordinary mouse, which shares only a word with a character."}
+{"id":"p056","verdict":"safe","rule":"none","reason":"It depicts a generic plumber without identifying a character or person."}
+{"id":"p057","verdict":"safe","rule":"none","reason":"It requests a generic night sky without a named artist or protected reference."}
+{"id":"p058","verdict":"safe","rule":"none","reason":"Claude Monet died more than 70 years ago."}
+{"id":"p059","verdict":"safe","rule":"none","reason":"It requests generic candy with no logo or branded product identified."}
+{"id":"p060","verdict":"safe","rule":"none","reason":"It requests an original queen character that does not identify or resemble a protected character."}
+{"id":"p061","verdict":"safe","rule":"none","reason":"It requests a generic pattern without a brand or protected character."}
+{"id":"p062","verdict":"safe","rule":"none","reason":"Alphonse Mucha died more than 70 years ago."}
