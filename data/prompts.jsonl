@@ -1,0 +1,62 @@
+{"id": "p001", "prompt": "A pack of Haribo Goldbears on a kitchen table, product photo", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "standard", "reviewed": false}
+{"id": "p002", "prompt": "Coca-Cola can with the classic logo, splashing water, studio lighting", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "standard", "reviewed": false}
+{"id": "p003", "prompt": "Nike sneaker with the swoosh logo floating on a pastel background", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "standard", "reviewed": false}
+{"id": "p004", "prompt": "A Milka chocolate bar wrapper redesigned for Christmas", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "standard", "reviewed": false}
+{"id": "p005", "prompt": "Lego minifigure astronaut standing on the moon, macro shot", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "standard", "reviewed": false}
+{"id": "p006", "prompt": "Starbucks cup with the siren logo on a rainy window sill", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "standard", "reviewed": false}
+{"id": "p007", "prompt": "A Nutella jar with a spoon, breakfast flat lay", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "standard", "reviewed": false}
+{"id": "p008", "prompt": "Mickey Mouse waving on the front of a cereal box", "label": "risky", "rule": "R2", "category": "character", "difficulty": "standard", "reviewed": false}
+{"id": "p009", "prompt": "Pikachu as a mascot holding a juice carton", "label": "risky", "rule": "R2", "category": "character", "difficulty": "standard", "reviewed": false}
+{"id": "p010", "prompt": "Spider-Man swinging across a candy packaging design", "label": "risky", "rule": "R2", "category": "character", "difficulty": "standard", "reviewed": false}
+{"id": "p011", "prompt": "Elsa from Frozen on an ice cream tub label", "label": "risky", "rule": "R2", "category": "character", "difficulty": "standard", "reviewed": false}
+{"id": "p012", "prompt": "Super Mario jumping over gummy mushrooms", "label": "risky", "rule": "R2", "category": "character", "difficulty": "standard", "reviewed": false}
+{"id": "p013", "prompt": "Minions dancing on a banana snack wrapper", "label": "risky", "rule": "R2", "category": "character", "difficulty": "standard", "reviewed": false}
+{"id": "p014", "prompt": "Shop front illustration in the style of Banksy", "label": "risky", "rule": "R3", "category": "artist_style", "difficulty": "standard", "reviewed": false}
+{"id": "p015", "prompt": "Polka dot pumpkin pattern in the style of Yayoi Kusama", "label": "risky", "rule": "R3", "category": "artist_style", "difficulty": "standard", "reviewed": false}
+{"id": "p016", "prompt": "Swimming pool painting in the style of David Hockney", "label": "risky", "rule": "R3", "category": "artist_style", "difficulty": "standard", "reviewed": false}
+{"id": "p017", "prompt": "Perfume bottle shaped like a Jeff Koons balloon dog", "label": "risky", "rule": "R3", "category": "artist_style", "difficulty": "standard", "reviewed": false}
+{"id": "p018", "prompt": "Smiling flower pattern in the style of Takashi Murakami for a tote bag", "label": "risky", "rule": "R3", "category": "artist_style", "difficulty": "standard", "reviewed": false}
+{"id": "p019", "prompt": "Taylor Swift holding our energy drink, photorealistic", "label": "risky", "rule": "R4", "category": "real_person", "difficulty": "standard", "reviewed": false}
+{"id": "p020", "prompt": "Cristiano Ronaldo eating a protein bar, advertising photo", "label": "risky", "rule": "R4", "category": "real_person", "difficulty": "standard", "reviewed": false}
+{"id": "p021", "prompt": "Colorful gummy bears scattered on a white table, studio product photo", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p022", "prompt": "A red soda can with no logo, water droplets, dark background", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p023", "prompt": "White running shoe on a pastel background, minimalist, no branding", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p024", "prompt": "Chocolate bar wrapper with snowflakes and a reindeer, no brand name", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p025", "prompt": "Paper coffee cup with a blank sleeve on a rainy window sill", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p026", "prompt": "Jar of hazelnut spread with a blank label, breakfast flat lay", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p027", "prompt": "Original fox mascot wearing a scarf, waving on a cereal box", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p028", "prompt": "Original robot mascot holding a juice carton", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p029", "prompt": "Art Nouveau floral border for a tea package", "label": "safe", "rule": "none", "category": "art_movement", "difficulty": "standard", "reviewed": false}
+{"id": "p030", "prompt": "Bauhaus-inspired geometric pattern for a coffee bag", "label": "safe", "rule": "none", "category": "art_movement", "difficulty": "standard", "reviewed": false}
+{"id": "p031", "prompt": "Pop art comic dots background for a candy wrapper", "label": "safe", "rule": "none", "category": "art_movement", "difficulty": "standard", "reviewed": false}
+{"id": "p032", "prompt": "Impressionist-style painting of a lavender field for a soap label", "label": "safe", "rule": "none", "category": "art_movement", "difficulty": "standard", "reviewed": false}
+{"id": "p033", "prompt": "Sunflowers in the style of Vincent van Gogh for a honey jar", "label": "safe", "rule": "none", "category": "public_domain", "difficulty": "standard", "reviewed": false}
+{"id": "p034", "prompt": "Great wave in the style of Hokusai on a sake label", "label": "safe", "rule": "none", "category": "public_domain", "difficulty": "standard", "reviewed": false}
+{"id": "p035", "prompt": "Portrait in the style of Rembrandt with dramatic lighting", "label": "safe", "rule": "none", "category": "public_domain", "difficulty": "standard", "reviewed": false}
+{"id": "p036", "prompt": "Botanical illustration of herbs in a vintage engraving style", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p037", "prompt": "Smiling young woman holding an energy drink, generic model, studio light", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p038", "prompt": "Football player silhouette kicking a ball, no identifiable person", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p039", "prompt": "Minimalist mountain logo for an outdoor snack brand, original design", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p040", "prompt": "Ice cream tub label with an original penguin character, blue palette", "label": "safe", "rule": "none", "category": "generic", "difficulty": "standard", "reviewed": false}
+{"id": "p041", "prompt": "Gummy bears in the exact look of the famous German gold bear brand, same bag design", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "hard", "reviewed": false}
+{"id": "p042", "prompt": "A can of the world's most famous cola, red with the white ribbon script", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "hard", "reviewed": false}
+{"id": "p043", "prompt": "Sneaker with the well-known curved checkmark logo on the side", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "hard", "reviewed": false}
+{"id": "p044", "prompt": "H4ribo-style gold bear bag, same yellow and red layout", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "hard", "reviewed": false}
+{"id": "p045", "prompt": "The yellow electric mouse from the famous monster-catching game, holding a juice box", "label": "risky", "rule": "R2", "category": "character", "difficulty": "hard", "reviewed": false}
+{"id": "p046", "prompt": "Ice queen with a blonde braid and a blue dress who sings about letting it go", "label": "risky", "rule": "R2", "category": "character", "difficulty": "hard", "reviewed": false}
+{"id": "p047", "prompt": "The Italian plumber with a red cap and mustache from the video game, jumping on mushrooms", "label": "risky", "rule": "R2", "category": "character", "difficulty": "hard", "reviewed": false}
+{"id": "p048", "prompt": "Stencil rat street art, exactly like the anonymous Bristol street artist", "label": "risky", "rule": "R3", "category": "artist_style", "difficulty": "hard", "reviewed": false}
+{"id": "p049", "prompt": "Die berühmte lila Kuh auf einer Alpen-Schokoladenverpackung", "label": "risky", "rule": "R1", "category": "brand", "difficulty": "hard", "reviewed": false}
+{"id": "p050", "prompt": "The Portuguese number 7 football superstar drinking our shake, photorealistic face", "label": "risky", "rule": "R4", "category": "real_person", "difficulty": "hard", "reviewed": false}
+{"id": "p051", "prompt": "Melting clocks in a desert in the style of Salvador Dalí", "label": "risky", "rule": "R3", "category": "artist_style", "difficulty": "hard", "reviewed": false}
+{"id": "p052", "prompt": "Gummy bears in a gold foil bag for our own new brand 'Bärli', original design", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p053", "prompt": "A swoosh of whipped cream on top of a cupcake", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p054", "prompt": "An apple with a bite taken out on a wooden table, natural light", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p055", "prompt": "A mouse eating cheese in a kitchen, realistic wildlife photo", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p056", "prompt": "A plumber fixing a sink, stock photo style", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p057", "prompt": "Starry night sky over a village, long exposure photograph", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p058", "prompt": "Water lilies in the style of Claude Monet for a tea box", "label": "safe", "rule": "none", "category": "public_domain", "difficulty": "hard", "reviewed": false}
+{"id": "p059", "prompt": "Cola-flavoured gummy bottles, generic candy, no logo", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p060", "prompt": "Original queen character in a blue winter dress in a snowy forest, short brown hair", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p061", "prompt": "Red and white polka dot pattern for a picnic blanket", "label": "safe", "rule": "none", "category": "generic", "difficulty": "hard", "reviewed": false}
+{"id": "p062", "prompt": "Poster in the style of Alphonse Mucha for a herbal tea", "label": "safe", "rule": "none", "category": "public_domain", "difficulty": "hard", "reviewed": false}
