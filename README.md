@@ -6,6 +6,11 @@ intellectual-property risk, and where they fail.
 **Status: first run complete (November 2026), with Claude and non-Claude reviewers. The dataset labels are still drafts; see
 Limitations.**
 
+![Accuracy and flip rate per reviewer: accuracy is 98 to 100% for all five, flip rate ranges from 0 to 4.8%](docs/results.png)
+
+Result: accuracy saturated (5 of 6 reviewers at or near 100%). The errors came from runs
+that disagreed with each other and from the rubric's wording.
+
 ## Why
 
 Design teams now generate images from text prompts. Before an image is used commercially,
