@@ -234,3 +234,7 @@ The research question and the rubric come from the author's work on AI-complianc
 pipelines for a design agency. The code and the first draft of the labels were written
 with Claude Code. All labels in this first run are still drafts; the author is reviewing
 each one, and results will be rerun once every label is marked `reviewed: true`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
